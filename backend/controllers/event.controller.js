@@ -33,7 +33,7 @@ function generateEvents(){
 module.exports.event = async(req,res)=>{
     try{
         const events = generateEvents()
-        console.log(events);
+        // console.log(events);
         
         res.json(events)
     }catch(error){
