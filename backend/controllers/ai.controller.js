@@ -73,14 +73,13 @@ Final answer must be ONLY this JSON with detailed sentences:
         messages,
       });
       const aiText = response.choices[0].message.content.trim();
-      console.log("this is the ai asking for the tool",aiText);
+      console.log(aiText);
       
       messages.push({ role: "assistant", content: aiText });
       if (aiText.startsWith("TOOL:")) {
-        const toolParts = aiText.replace("TOOL:", "").trim();
-        const toolName = toolParts[0];
-        const toolArg = toolParts[1]
-          ? tools[toolName](events,toolArg)
+        const toolName = aiText.replace("TOOL:", "").trim();
+        const toolResult = tools[toolName]
+          ? tools[toolName](events)
           : { error: "tool not found" };
         messages.push({
           role: "user",
