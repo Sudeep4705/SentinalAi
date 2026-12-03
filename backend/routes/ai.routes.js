@@ -4,6 +4,4 @@ const Aicontroller = require("../controllers/ai.controller")
 
 
 router.post("/ai-summary",Aicontroller.Aiprompt);
-
-
 module.exports = router

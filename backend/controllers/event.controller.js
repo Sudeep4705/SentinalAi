@@ -1,8 +1,4 @@
-
-const Event = require("../model/event")
-
-
-function generateEvents() {
+function generateEvents(){
   const dayTypes = ["BADGE_SWIPE", "DOOR_OPEN"];
   const nightTypes = ["BADGE_SWIPE", "DOOR_OPEN", "FENCE_ALERT", "TRESSPASSING"];
   const events = [];
@@ -28,14 +24,14 @@ function generateEvents() {
       location: { lat: 12.97 + Math.random() * 0.01, lng: 77.59 + Math.random() * 0.01 }
     });
   }
-
   return events;
 }
-
 
 module.exports.event = async(req,res)=>{
     try{
         const events = generateEvents()
+        console.log(events);
+        
         res.json(events)
     }catch(error){
         res.status(500).json({error:error.message})
