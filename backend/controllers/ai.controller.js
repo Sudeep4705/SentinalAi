@@ -73,7 +73,7 @@ Final answer must be ONLY this JSON with detailed sentences:
         messages,
       });
       const aiText = response.choices[0].message.content.trim();
-      console.log(aiText);
+      console.log("this is the ai asking for the tool",aiText);
       
       messages.push({ role: "assistant", content: aiText });
       if (aiText.startsWith("TOOL:")) {
