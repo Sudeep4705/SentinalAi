@@ -1,6 +1,6 @@
 function generateEvents(){
-  const dayTypes = ["BADGE_SWIPE", "DOOR_OPEN"];
-  const nightTypes = ["BADGE_SWIPE", "DOOR_OPEN", "FENCE_ALERT", "TRESSPASSING"];
+  const dayTypes = ["BADGE_SUCCESS"];
+  const nightTypes = ["BADGE_SUCCESS","BADGE_FAIL", "FENCE_ALERT", "TRESSPASSING"];
   const events = [];
   const base = new Date();
   base.setDate(base.getDate() - 1);
