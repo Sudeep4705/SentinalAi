@@ -35,7 +35,7 @@ module.exports.Aiprompt = async (req, res) => {
         role: "system",
         content: `You are a security analyst investigating overnight events. You cannot see the raw events directly. You MUST use your tools to investigate.
 
-Available tools:
+Available tools (These tools require NO parameters. Just call them by name):
 - checkRepeatedEvents
 - flagForEscalation
 - getFailedBadgeSwipes
