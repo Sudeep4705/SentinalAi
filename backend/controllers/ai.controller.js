@@ -50,15 +50,7 @@ Rules:
 2. Your SECOND response MUST be exactly: TOOL: flagForEscalation
 3. Do NOT write the final JSON report until you have seen the results of these tools.
 4. If you output JSON before using tools, the system will crash.
-
-Final answer must be ONLY this JSON with detailed sentences:
-{
-  "whatHappened": "Write 2-3 sentences describing what happened overnight in detail",
-  "isSuspicious": "yes, because [explain clearly why] OR no, because [explain clearly why]",
-  "actionNeeded": "Write exactly what should be done next",
-  "needsEscalation": true or false,
-  "confidence": "high or medium or low"
-}`,
+`,
       },
     {
   role: "user",
