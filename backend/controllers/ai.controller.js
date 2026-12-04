@@ -71,9 +71,20 @@ Rules:
       
       messages.push({ role: "assistant", content: aiText });
       if (aiText.startsWith("TOOL:")) {
-        const toolName = aiText.replace("TOOL:", "").trim();
+        const cleanText = aiText.replace("TOOL:", "").replace("|"," ").trim();
+        console.log("clean text:",cleanText);
+        
+        const parts =  cleanText.split(" ")
+        console.log("parts of the arry:",parts);
+        
+        const toolName = parts[0]
+        console.log("toolName:",toolName);
+        
+        const toolArgs = parts.slice(1).join(" ")
+        console.log("toolArgs:",toolArgs);
+        
         const toolResult = tools[toolName]
-          ? tools[toolName](events)
+          ? tools[toolName](events,toolArgs)
           : { error: "tool not found" };
         messages.push({
           role: "user",
