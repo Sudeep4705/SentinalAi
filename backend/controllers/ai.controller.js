@@ -68,7 +68,7 @@ Rules:
       console.log(aiText);
       
       messages.push({ role: "assistant", content: aiText });
-      if (aiText.startsWith("TOOL:")) {
+      if (aiText.startsWith("TOOL:")){
         const toolName = aiText.replace("TOOL:", "").trim();
         const toolResult = tools[toolName]
           ? tools[toolName](events)
