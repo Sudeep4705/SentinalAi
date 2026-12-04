@@ -12,7 +12,6 @@ const tools = {
       return hour >= 22 || hour < 6;
     });
   },
-  getEventByZone: (events, zone) => events.filter((e) => e.zone === zone),
 
   flagForEscalation: (events) => {
     const risky = events.filter((e) =>
@@ -39,7 +38,6 @@ module.exports.Aiprompt = async (req, res) => {
 Available tools:
 - checkRepeatedEvents
 - flagForEscalation
-- getEventByZone (Use format: TOOL: getEventByZone|ZoneName)
 - getFailedBadgeSwipes
 
 Rules:
@@ -66,25 +64,14 @@ Rules:
         model: "openai/gpt-oss-120b",
         messages,
       });
-      const aiText = response.choices[0].message.content.trim();
+      const aiText = response.choices[0].message.content.trim()
       console.log(aiText);
       
       messages.push({ role: "assistant", content: aiText });
       if (aiText.startsWith("TOOL:")) {
-        const cleanText = aiText.replace("TOOL:", "").replace("|"," ").trim();
-        console.log("clean text:",cleanText);
-        
-        const parts =  cleanText.split(" ")
-        console.log("parts of the arry:",parts);
-        
-        const toolName = parts[0]
-        console.log("toolName:",toolName);
-        
-        const toolArgs = parts.slice(1).join(" ")
-        console.log("toolArgs:",toolArgs);
-        
+        const toolName = aiText.replace("TOOL:", "").trim();
         const toolResult = tools[toolName]
-          ? tools[toolName](events,toolArgs)
+          ? tools[toolName](events)
           : { error: "tool not found" };
         messages.push({
           role: "user",
