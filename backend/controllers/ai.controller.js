@@ -12,7 +12,6 @@ const tools = {
       return hour >= 22 || hour < 6;
     });
   },
-
   getEventByZone: (events, zone) => events.filter((e) => e.zone === zone),
 
   flagForEscalation: (events) => {
@@ -47,9 +46,10 @@ To use a tool write exactly:
 TOOL: toolName
 
 Rules:
-- Always start by calling checkRepeatedEvents to understand what happened
-- Then call flagForEscalation to check severity
-- After using tools, give your final answer
+1. Your VERY FIRST response MUST be exactly: TOOL: checkRepeatedEvents
+2. Your SECOND response MUST be exactly: TOOL: flagForEscalation
+3. Do NOT write the final JSON report until you have seen the results of these tools.
+4. If you output JSON before using tools, the system will crash.
 
 Final answer must be ONLY this JSON with detailed sentences:
 {
@@ -60,10 +60,10 @@ Final answer must be ONLY this JSON with detailed sentences:
   "confidence": "high or medium or low"
 }`,
       },
-      {
-        role: "user",
-        content: `Investigate: ${JSON.stringify(events)}`,
-      },
+    {
+  role: "user",
+  content: `Investigate the overnight shift. Start by using your tools to figure out what happened.`,
+}
     ];
 
     let result = null;
