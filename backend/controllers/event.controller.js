@@ -34,7 +34,6 @@ module.exports.event = async(req,res)=>{
     try{
         const events = generateEvents()
         // console.log(events);
-        
         res.json(events)
     }catch(error){
         res.status(500).json({error:error.message})
