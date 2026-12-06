@@ -1,11 +1,22 @@
 const tools = {
   checkRepeatedEvents: (events) => {
-    const count = {};
-    events.forEach((e) => {
-      count[e.type] = (count[e.type] || 0) + 1;
-    });
-    return count;
+    // const count = {};
+    // events.forEach((e) => {
+    //   count[e.type] = (count[e.type] || 0) + 1;
+    // });
+    // return count;
+    const count  = new Map()
+    events.forEach((e)=>{
+      if(!count.has(e.type)){
+        count.set(e.type,1)
+      }else{
+        count.set(e.type,count.get(e.type)+1)
+      }
+    })
+    return Object.fromEntries(count)
   },
+
+  
   findNightEvents: (events) => {
     return events.filter((e) => {
       const hour = new Date(e.timestamp).getHours();
