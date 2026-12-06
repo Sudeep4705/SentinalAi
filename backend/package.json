@@ -10,6 +10,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "axios": "^1.15.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -19,6 +20,7 @@
     "mongoose": "^9.4.1",
     "node": "^24.15.0",
     "nodemon": "^3.1.14",
-    "openai": "^6.34.0"
+    "openai": "^6.34.0",
+    "prisma": "^6.19.3"
   }
 }
