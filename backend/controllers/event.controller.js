@@ -1,3 +1,6 @@
+import  { PrismaClient }  from "@prisma/client"
+const prisma = new PrismaClient();
+
 function generateEvents(){
   const dayTypes = ["BADGE_SUCCESS"];
   const nightTypes = ["BADGE_SUCCESS","BADGE_FAIL", "FENCE_ALERT", "TRESSPASSING"];
