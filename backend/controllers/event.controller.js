@@ -1,6 +1,3 @@
-import  { PrismaClient }  from "@prisma/client"
-const prisma = new PrismaClient();
-
 function generateEvents(){
   const dayTypes = ["BADGE_SUCCESS"];
   const nightTypes = ["BADGE_SUCCESS","BADGE_FAIL", "FENCE_ALERT", "TRESSPASSING"];
@@ -36,8 +33,10 @@ function generateEvents(){
 module.exports.event = async(req,res)=>{
     try{
         const events = generateEvents()
-        // console.log(events);
-        res.json(events)
+        if(!events){
+          res.status(404).json({message:"events not found"})
+        }
+        Prisma
     }catch(error){
         res.status(500).json({error:error.message})
     }
