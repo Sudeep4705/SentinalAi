@@ -33,10 +33,7 @@ function generateEvents(){
 module.exports.event = async(req,res)=>{
     try{
         const events = generateEvents()
-        if(!events){
-          res.status(404).json({message:"events not found"})
-        }
-        Prisma
+        res.json(events)
     }catch(error){
         res.status(500).json({error:error.message})
     }

@@ -36,6 +36,7 @@ const tools = {
 };
 
 const Groq = require("groq-sdk");
+const prisma = require("../prisma");
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 module.exports.Aiprompt = async (req, res) => {
@@ -100,6 +101,20 @@ Rules:
         }
       }
     }
+    const today  = new Date()
+    today.setHours(0,0,0,0)
+    await prisma.events.upsert({
+      
+     where: { eventDate: today }, 
+  update: { 
+    aiReport: result 
+  },
+  create: {
+    eventDate: today, 
+    events: events,
+    aiReport: result
+  }
+    })
     res.json({
       message: result || {
         whatHappened: "Could not complete",
